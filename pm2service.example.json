@@ -1,0 +1,12 @@
+{
+  "apps": [
+    {
+      "name": "t3-usage-service",
+      "script": "usage_service.js",
+      "args": "--serve",
+      "autorestart": true,
+      "restart_delay": 5000,
+      "max_restarts": 20
+    }
+  ]
+}
