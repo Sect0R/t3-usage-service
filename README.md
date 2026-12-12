@@ -91,17 +91,6 @@ curl http://127.0.0.1:8471/quota
 
 `curl` must print JSON that starts with `{"version": 1`.
 
-On Linux the same works as a systemd user unit (`t3-usage-service.service` in this folder):
-
-```sh
-mkdir -p ~/.config/systemd/user
-ln -s ~/programs/t3-usage-service/t3-usage-service.service ~/.config/systemd/user/
-systemctl --user daemon-reload
-systemctl --user enable --now t3-usage-service.service
-```
-
-If systemd cannot find `node` (a PATH that skips nvm), replace `/usr/bin/env node` in the unit with the absolute path from `which node`.
-
 ### 5. Add the source in T3 Code
 
 Open **Settings -> Providers** and press **Add HTTP source**:
@@ -132,7 +121,7 @@ Prefer to edit the file? Add this to `~/.t3/userdata/settings.json`, as a top-le
 
 Open the thread details card. Where it said `Limits: Unavailable` it now lists `GLM 5h`, `GLM 1w` and, with a DeepSeek key, `DS <balance>`. The rows show what is left, the bar fills with it, and the tooltip has the details. T3 Code re-reads the endpoint right after you save the settings, then every 5 minutes.
 
-To update: `git pull` in the project folder, then `pm2 restart t3-usage-service` (or `systemctl --user restart t3-usage-service`).
+To update: `git pull` in the project folder, then `pm2 restart t3-usage-service` .
 
 ## Windows
 
@@ -225,7 +214,6 @@ Restart the service after changing `usage_service.js` or the service-level setti
    pm2 delete t3-usage-service && pm2 save
    ```
 
-   systemd variant: `systemctl --user disable --now t3-usage-service`, remove the unit symlink, `systemctl --user daemon-reload`.
 3. Delete the project folder: `rm -rf ~/programs/t3-usage-service`.
 4. Delete `~/programs/t3-usage-service/.env` if you created it.
 
